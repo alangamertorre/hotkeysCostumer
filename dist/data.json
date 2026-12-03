@@ -1,0 +1,17 @@
+[
+  {
+    "atajo": "ControlLeft + Alt + KeyT",
+    "descripcion": "Abrir terminal en la ruta del explorador o System32.",
+    "winAccion": "start cmd.exe /actualDirFileManager"
+  },
+  {
+    "atajo": "ControlLeft + Alt + KeyC",
+    "descripcion": "Abrir VS Code en la ruta del explorador o ventana nueva.",
+    "winAccion": "start code.exe /actualDirFileManager"
+  },
+  {
+    "atajo": "ControlLeft + Alt + ShiftLeft + KeyS",
+    "descripcion": "Abre el setUp de programación.",
+    "winAccion": "start %USERPROFILE%/Documents/1. Alan/Programas/Ejecutables/CMD/Set Up Programacion/Set Up Programacion.bat"
+  }
+]
