@@ -3,20 +3,21 @@
 use hotkeys_customer::windows_api::{AccionWindows, AtajoCompilado, AtajoFuente, compilar_atajos};
 use rdev::{Event, EventType, listen};
 use std::collections::HashSet;
-use std::fs;
 use std::process::Command;
 use std::sync::mpsc;
 use std::thread;
+use std::{format, fs};
 
 mod auto_updater;
 
 fn main() {
-    if let Err(error) = run() {
-        informar_error(&error.to_string());
+    match auto_updater::verify_version() {
+        Ok(true) => return,
+        Ok(false) => {}
+        Err(error) => informar_error(&error.to_string()),
     }
 
-    //Verificar version del programa
-    if let Err(error) = auto_updater::verify_version() {
+    if let Err(error) = run() {
         informar_error(&error.to_string());
     }
 }
@@ -26,7 +27,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let executable_folder = executable
         .parent()
         .ok_or("No se pudo determinar la carpeta del ejecutable")?;
-    let data_path = executable_folder.join("data.json");
+    let executable_data_path = executable_folder.join("data.json");
+    let data_path = if executable_data_path.is_file() {
+        executable_data_path
+    } else {
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("dist")
+            .join("data.json")
+    };
     let raw_content = fs::read_to_string(&data_path)
         .map_err(|error| format!("No se pudo leer {}: {error}", data_path.display()))?;
     let source: Vec<AtajoFuente> = serde_json::from_str(&raw_content)?;

@@ -10,7 +10,7 @@ Programa en Rust que queda ejecutándose en segundo plano y escucha atajos de te
 
 Los atajos y sus acciones se configuran en `dist\data.json`. Cada elemento contiene:
 
-- `atajo`: teclas que deben pulsarse a la vez, usando los nombres de tecla de `rdev` separados por ` + `; por ejemplo, `ControlLeft + Alt + KeyT`.
+- `atajo`: teclas que deben pulsarse a la vez, usando los nombres de tecla de `rdev` separados por `+`; por ejemplo, `ControlLeft + Alt + KeyT`.
 - `descripcion`: texto que explica el atajo.
 - `winAccion`: acción de Windows. Por ejemplo, `start cmd.exe /actualDirFileManager` abre una terminal en la carpeta activa del Explorador.
 
@@ -19,6 +19,14 @@ Después de editar el JSON, guarda los cambios y vuelve a iniciar el ejecutable 
 ## Compilar
 
 Desde la carpeta raíz del proyecto, en Símbolo del sistema (CMD), ejecuta:
+
+Si ja se estava ejecutando un hotkeysCustomer.exe:
+
+```bat
+cargo build --release --bin hotkeysCustomer && taskkill /f  /im hotkeysCustomer.exe  && copy /Y target\release\hotkeysCustomer.exe dist\hotkeysCustomer.exe
+```
+
+Si no hay ningún hotkeysCustomer.exe ejecutandose:
 
 ```bat
 cargo build --release --bin hotkeysCustomer && copy /Y target\release\hotkeysCustomer.exe dist\hotkeysCustomer.exe
