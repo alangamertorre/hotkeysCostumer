@@ -11,7 +11,7 @@ pub fn verify_version() -> Result<bool, Box<dyn std::error::Error>> {
     let exe_url: String =
         "https://github.com/alangamertorre/hotkeysCostumer/raw/main/dist/hotkeysCustomer.exe"
             .to_string();
-    let url = "https://raw.githubusercontent.com/alangamertorre/hotkeysCostumer/main/version.json";
+    let url = "https://raw.githubusercontent.com/alangamertorre/hotkeysCostumer/main/src/version.json";
     let json_network = reqwest::blocking::get(url)?.error_for_status()?.text()?;
     let network_version: JsonVersion = serde_json::from_str(&json_network)?;
     let local_version: JsonVersion = serde_json::from_str(include_str!("version.json"))?;
