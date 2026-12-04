@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use std::process::Command;
 use std::sync::mpsc;
 use std::thread;
-use std::{format, fs};
+use std::fs;
 
 mod auto_updater;
 
